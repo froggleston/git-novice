@@ -26,10 +26,7 @@ jobs:
         shell: bash
         run: |
           unzip pr-validation.zip
-          echo "NR=$(jq -r '.pr' pr-validation.json)" >> $GITHUB_ENV
-          echo "body<<EOF" >> $GITHUB_ENV
-          jq -r '.msg' pr-validation.json >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          echo "NR=$(cat NR)" >> $GITHUB_ENV
 
       - name: "Comment result of validation"
         id: comment-diff
@@ -37,4 +34,4 @@ jobs:
         uses: carpentries/actions/comment-diff@v1
         with:
           pr: ${{ env.NR }}
-          body: ${{ env.body }}
+          path: ${{ github.workspace }}/pr-validation.md
