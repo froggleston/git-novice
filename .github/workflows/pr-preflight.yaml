@@ -35,16 +35,13 @@ jobs:
         if: ${{ always() }}
         shell: bash
         run: |
-          cat > pr-validation.json <<EOF
-          {
-            "pr": "${{ github.event.number }}",
-            "valid": "${{ steps.check-pr.outputs.VALID }}",
-            "msg": "${{ steps.check-pr.outputs.MSG }}"
-          }
-          EOF
+          printf "${{ github.event.number }}" > NR
+          printf "${{ steps.check-pr.outputs.MSG }}" > pr-validation.md
       - name: "Upload validation result"
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: pr-validation
-          path: ${{ github.workspace }}/pr-validation.json
+          path: |
+            ${{ github.workspace }}/NR
+            ${{ github.workspace }}/pr-validation.md
