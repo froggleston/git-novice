@@ -9,6 +9,7 @@ exercises: 0
 - Go through the modify-add-commit cycle for one or more files.
 - Explain where information is stored at each stage of that cycle.
 - Distinguish between descriptive and non-descriptive commit messages.
+- Change to test PR commenting
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -601,45 +602,6 @@ $ git log --oneline --graph
 * 34961b1 Add ingredients for basic guacamole
 * f22b25e Create initial structure for a Guacamole recipe
 ```
-
-::::::::::::::::::::::::::::::::::::::::::::::::::
-
-:::::::::::::::::::::::::::::::::::::::::  callout
-
-## Directories
-
-Two important facts you should know about directories in Git.
-
-1. Git does not track directories on their own, only files within them.
-  Try it for yourself:
-  
-  ```bash
-  $ mkdir cakes
-  $ git status
-  $ git add cakes
-  $ git status
-  ```
-  
-  Note, our newly created empty directory `cakes` does not appear in
-  the list of untracked files even if we explicitly add it (*via* `git add`) to our
-  repository. This is the reason why you will sometimes see `.gitkeep` files
-  in otherwise empty directories. The sole purpose of `.gitkeep` files is to populate a directory so that Git adds it to the repository. The name `.gitkeep` is just a convention, and in fact, you can name these files anything you like.
-
-2. If you create a directory in your Git repository and populate it with files,
-  you can add all the files in the directory at once by referring to the directory in your `git add` command. Try it for yourself:
-  
-  ```bash
-  $ touch cakes/brownie cakes/lemon_drizzle
-  $ git status
-  $ git add cakes
-  $ git status
-  ```
-  
-  Before moving on, we will commit these changes.
-  
-  ```bash
-  $ git commit -m "Add some initial cakes"
-  ```
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
